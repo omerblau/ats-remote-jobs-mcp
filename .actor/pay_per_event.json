@@ -1,0 +1,14 @@
+{
+  "events": {
+    "actor-start": {
+      "title": "Actor Start",
+      "description": "Baseline fee per actor invocation.",
+      "eventPriceUsd": 0.005
+    },
+    "job-result": {
+      "title": "Normalized Job Result",
+      "description": "Charged per normalized, deduplicated job record pushed to dataset ($2.00 per 1,000 jobs).",
+      "eventPriceUsd": 0.002
+    }
+  }
+}

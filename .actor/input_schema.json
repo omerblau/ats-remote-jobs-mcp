@@ -1,0 +1,62 @@
+{
+  "title": "Unified Tech & Remote Jobs Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "keywords": {
+      "title": "Keywords",
+      "type": "array",
+      "description": "Filter jobs matching any of these keywords in title, tags, department, or company (e.g. [\"engineer\", \"ai\", \"rust\"]). Leave empty for all.",
+      "editor": "stringList",
+      "default": []
+    },
+    "sources": {
+      "title": "Job Sources",
+      "type": "array",
+      "description": "Which ATS / job board APIs to query.",
+      "editor": "stringList",
+      "default": ["greenhouse", "lever", "ashby", "remoteok", "remotive", "arbeitnow", "himalayas"]
+    },
+    "companySlugs": {
+      "title": "Company ATS Slugs (Greenhouse / Lever / Ashby)",
+      "type": "array",
+      "description": "Company board slugs to query on Greenhouse, Lever, and Ashby.",
+      "editor": "stringList",
+      "default": ["stripe", "linear", "palantir", "airbnb", "cloudflare", "figma", "coinbase", "discord"]
+    },
+    "remoteOnly": {
+      "title": "Remote Only",
+      "type": "boolean",
+      "description": "Keep only remote-eligible jobs.",
+      "default": false
+    },
+    "locationFilter": {
+      "title": "Location Filter",
+      "type": "string",
+      "description": "Optional substring filter on job location (e.g. 'US', 'Europe', 'Tel Aviv').",
+      "editor": "textfield",
+      "default": ""
+    },
+    "maxAgeDays": {
+      "title": "Max Job Age (Days)",
+      "type": "integer",
+      "description": "Exclude jobs posted older than this many days (0 disables age filtering).",
+      "minimum": 0,
+      "default": 30
+    },
+    "maxResults": {
+      "title": "Max Results",
+      "type": "integer",
+      "description": "Maximum number of normalized jobs to return.",
+      "minimum": 1,
+      "maximum": 5000,
+      "default": 100
+    },
+    "includeDescription": {
+      "title": "Include Description Snippet",
+      "type": "boolean",
+      "description": "Include plain-text description snippet (up to 600 chars) per job.",
+      "default": false
+    }
+  }
+}
