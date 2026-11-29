@@ -8,21 +8,45 @@
       "type": "array",
       "description": "Filter jobs matching any of these keywords in title, tags, department, or company (e.g. [\"engineer\", \"ai\", \"rust\"]). Leave empty for all.",
       "editor": "stringList",
-      "default": []
+      "default": [],
+      "prefill": [
+        "typescript"
+      ]
     },
     "sources": {
       "title": "Job Sources",
       "type": "array",
       "description": "Which ATS / job board APIs to query.",
       "editor": "stringList",
-      "default": ["greenhouse", "lever", "ashby", "remoteok", "remotive", "arbeitnow", "himalayas"]
+      "default": [
+        "greenhouse",
+        "lever",
+        "ashby",
+        "remoteok",
+        "remotive",
+        "arbeitnow",
+        "himalayas"
+      ]
     },
     "companySlugs": {
       "title": "Company ATS Slugs (Greenhouse / Lever / Ashby)",
       "type": "array",
       "description": "Company board slugs to query on Greenhouse, Lever, and Ashby.",
       "editor": "stringList",
-      "default": ["stripe", "linear", "palantir", "airbnb", "cloudflare", "figma", "coinbase", "discord"]
+      "default": [
+        "stripe",
+        "linear",
+        "palantir",
+        "airbnb",
+        "cloudflare",
+        "figma",
+        "coinbase",
+        "discord"
+      ],
+      "prefill": [
+        "stripe",
+        "cloudflare"
+      ]
     },
     "remoteOnly": {
       "title": "Remote Only",
@@ -50,7 +74,8 @@
       "description": "Maximum number of normalized jobs to return.",
       "minimum": 1,
       "maximum": 5000,
-      "default": 100
+      "default": 100,
+      "prefill": 10
     },
     "includeDescription": {
       "title": "Include Description Snippet",

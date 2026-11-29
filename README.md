@@ -2,24 +2,40 @@
 
 Scrape live, deduplicated remote and tech job postings from **7 major ATS and remote job boards** in a single fast run — **no proxies required**.
 
-Built for **AI agents (MCP)**, recruiters, lead-gen workflows, and job aggregators.
+Built for **AI agents (MCP)**, technical recruiters, B2B lead-generation pipelines, and job aggregators looking for structured, fresh engineering and product roles.
 
 ## Supported Sources
-- **ATS Boards:** Greenhouse, Lever, Ashby
-- **Remote Job APIs:** RemoteOK, Remotive, Arbeitnow, WorkingNomads
+- **Direct ATS Boards:** Greenhouse, Lever, Ashby (configurable via `companySlugs`)
+- **Remote Job APIs:** RemoteOK, Remotive, Arbeitnow, Himalayas
 
-## Key Features
-- **Zero Proxy Cost:** Calls official public ATS & remote board APIs directly.
-- **Automatic Deduplication:** Normalizes and deduplicates cross-posted roles by company + title.
-- **Keyword & Remote Filtering:** Filter by role keywords (e.g. `typescript`, `ai`, `devops`) and remote-only status.
-- **Pay-Per-Event Pricing:** Pay only `$0.002` per job result returned, plus minimal Actor start.
+## Why Use This Actor?
+- **Zero Proxy Cost:** Calls official public ATS and remote job APIs directly with zero residential proxy overhead.
+- **Automatic Deduplication:** Normalizes and deduplicates cross-posted roles by URL and `company + title` key.
+- **Fast Filtering & Sorting:** Filter by role keywords (e.g. `typescript`, `ai`, `devops`), remote-only status, location substring, and maximum posting age (`maxAgeDays`).
+- **AI-Agent & MCP Ready:** Clean, predictable JSON schema designed for Claude, Cursor, LangChain, n8n, and Apify MCP Server.
+
+## Input Parameters
+| Field | Type | Description |
+|---|---|---|
+| `keywords` | Array | Case-insensitive keywords to match against job title, company, or tags |
+| `sources` | Array | Enabled sources (`greenhouse`, `lever`, `ashby`, `remoteok`, `remotive`, `arbeitnow`, `himalayas`) |
+| `companySlugs` | Array | Company board slugs to query on Greenhouse, Lever, and Ashby |
+| `remoteOnly` | Boolean | Return only remote-friendly roles |
+| `locationFilter` | String | Optional location substring filter (e.g. `Europe`, `US`, `Remote`) |
+| `maxAgeDays` | Integer | Maximum age of job postings in days |
+| `maxResults` | Integer | Maximum number of deduplicated jobs to return |
+| `includeDescription` | Boolean | Include cleaned plain-text job description |
+
+## Output Fields
+Each dataset item contains normalized fields: `title`, `company`, `location`, `source`, `remote`, `url`, `publishedAt`, and optional `description`.
 
 ## Example Input
 ```json
 {
-  "keywords": ["typescript", "ai"],
+  "keywords": ["typescript"],
+  "companySlugs": ["stripe", "cloudflare"],
   "remoteOnly": true,
-  "maxResults": 50
+  "maxResults": 10
 }
 ```
 
@@ -27,16 +43,22 @@ Built for **AI agents (MCP)**, recruiters, lead-gen workflows, and job aggregato
 ```json
 {
   "title": "Senior TypeScript Engineer",
-  "company": "Acme AI",
-  "location": "Remote (Worldwide)",
+  "company": "Cloudflare",
+  "location": "Remote (EMEA)",
   "source": "greenhouse",
   "remote": true,
-  "url": "https://boards.greenhouse.io/acme/jobs/12345",
+  "url": "https://boards.greenhouse.io/cloudflare/jobs/12345",
   "publishedAt": "2026-11-28T10:00:00.000Z"
 }
 ```
 
-## Use as an MCP Server Tool
-Connect this Actor directly to Claude, Cursor, Windsurf, or any MCP client via Apify's MCP endpoint:
+## MCP Server & REST API Integration
 - **Actor ID:** `omerblau/ats-remote-jobs-mcp`
-- **Apify API:** `POST https://api.apify.com/v2/acts/omerblau~ats-remote-jobs-mcp/run-sync-get-dataset-items?token=YOUR_TOKEN`
+- **Sync REST API:** `POST https://api.apify.com/v2/acts/omerblau~ats-remote-jobs-mcp/run-sync-get-dataset-items?token=YOUR_TOKEN`
+
+## Pay-Per-Event Pricing
+- `$0.001` Actor start + `$0.002` per `job-result` returned.
+
+## FAQ
+**Do I need Apify proxies?** No — all 7 sources are queried via public JSON APIs.
+**How fast is a typical run?** Most runs finish in 3–10 seconds.
