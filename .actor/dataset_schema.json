@@ -1,0 +1,53 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "title",
+          "company",
+          "location",
+          "source",
+          "remote",
+          "url",
+          "publishedAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "title": {
+            "label": "Job Title",
+            "format": "text"
+          },
+          "company": {
+            "label": "Company",
+            "format": "text"
+          },
+          "location": {
+            "label": "Location",
+            "format": "text"
+          },
+          "source": {
+            "label": "ATS / Board",
+            "format": "text"
+          },
+          "remote": {
+            "label": "Remote",
+            "format": "boolean"
+          },
+          "url": {
+            "label": "Apply URL",
+            "format": "link"
+          },
+          "publishedAt": {
+            "label": "Published",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}

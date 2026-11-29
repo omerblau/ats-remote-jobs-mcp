@@ -5,6 +5,10 @@
   "title": "Unified Tech & Remote Jobs Scraper (7 ATS & Remote APIs)",
   "description": "Zero-proxy, high-speed tech & remote job aggregator across 7 official ATS & remote job board APIs. Ideal for AI agents (MCP), recruiting pipelines, and market intelligence.",
   "input": "./input_schema.json",
+  "output": "./output_schema.json",
   "minMemoryMbytes": 256,
-  "maxMemoryMbytes": 512
+  "maxMemoryMbytes": 512,
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
 }

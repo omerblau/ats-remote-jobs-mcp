@@ -1,0 +1,11 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Unified Tech & Remote Jobs Output",
+  "properties": {
+    "jobs": {
+      "type": "string",
+      "title": "Normalized Jobs Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

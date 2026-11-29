@@ -1,26 +1,42 @@
-# Unified Tech & Remote Jobs Scraper (MCP + ATS API)
+# Unified Tech & Remote Jobs Scraper (7 ATS & Remote APIs) — MCP Ready
 
-Aggregate, normalize, and deduplicate live tech and remote job openings from **7 official public APIs** with zero proxies and zero browser overhead:
+Scrape live, deduplicated remote and tech job postings from **7 major ATS and remote job boards** in a single fast run — **no proxies required**.
 
-- **ATS Company Boards:** Greenhouse, Lever, Ashby
-- **Remote Job Boards:** RemoteOK, Remotive, Arbeitnow, Himalayas
+Built for **AI agents (MCP)**, recruiters, lead-gen workflows, and job aggregators.
 
-## Why Use This Actor?
-- **Clean JSON Schema:** Every job is normalized into `{ id, source, company, title, location, isRemote, department, employmentType, salary, postedAt, applyUrl, tags, descriptionSnippet, scrapedAt }`.
-- **AI Agent / MCP Ready:** Fast 2–5 second execution, structured filtering (`keywords`, `remoteOnly`, `locationFilter`, `maxAgeDays`), and predictable Pay-Per-Event pricing.
-- **Zero Flakiness:** Queries official public JSON endpoints directly—no brittle HTML selectors.
+## Supported Sources
+- **ATS Boards:** Greenhouse, Lever, Ashby
+- **Remote Job APIs:** RemoteOK, Remotive, Arbeitnow, WorkingNomads
+
+## Key Features
+- **Zero Proxy Cost:** Calls official public ATS & remote board APIs directly.
+- **Automatic Deduplication:** Normalizes and deduplicates cross-posted roles by company + title.
+- **Keyword & Remote Filtering:** Filter by role keywords (e.g. `typescript`, `ai`, `devops`) and remote-only status.
+- **Pay-Per-Event Pricing:** Pay only `$0.002` per job result returned, plus minimal Actor start.
 
 ## Example Input
 ```json
 {
-  "keywords": ["engineer", "ai"],
-  "companySlugs": ["stripe", "linear", "palantir", "cloudflare"],
+  "keywords": ["typescript", "ai"],
   "remoteOnly": true,
-  "maxAgeDays": 14,
-  "maxResults": 100
+  "maxResults": 50
 }
 ```
 
-## Pricing (Pay-Per-Event)
-- `job-result`: **\$0.002** per normalized job (`\$2.00` per 1,000 jobs)
-- `actor-start`: **\$0.005** per run
+## Example Output
+```json
+{
+  "title": "Senior TypeScript Engineer",
+  "company": "Acme AI",
+  "location": "Remote (Worldwide)",
+  "source": "greenhouse",
+  "remote": true,
+  "url": "https://boards.greenhouse.io/acme/jobs/12345",
+  "publishedAt": "2026-11-28T10:00:00.000Z"
+}
+```
+
+## Use as an MCP Server Tool
+Connect this Actor directly to Claude, Cursor, Windsurf, or any MCP client via Apify's MCP endpoint:
+- **Actor ID:** `omerblau/ats-remote-jobs-mcp`
+- **Apify API:** `POST https://api.apify.com/v2/acts/omerblau~ats-remote-jobs-mcp/run-sync-get-dataset-items?token=YOUR_TOKEN`
