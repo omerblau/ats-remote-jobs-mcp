@@ -27,6 +27,28 @@ const DEFAULT_SLUGS = [
   "figma",
   "coinbase",
   "discord",
+  "anthropic",
+  "openai",
+  "vercel",
+  "supabase",
+  "notion",
+  "datadog",
+  "gitlab",
+  "zapier",
+  "deel",
+  "ramp",
+  "plaid",
+  "brex",
+  "scaleai",
+  "retool",
+  "posthog",
+  "planetscale",
+  "tailscale",
+  "modal",
+  "elevenlabs",
+  "cursor",
+  "mercury",
+  "rippling",
 ];
 
 export function deduplicateJobs(jobs) {
@@ -51,14 +73,26 @@ export function filterAndSortJobs(jobs, opts = {}) {
     .filter(Boolean);
   const remoteOnly = Boolean(opts.remoteOnly);
   const locationFilter = (opts.locationFilter || "").trim().toLowerCase();
+  const seniorityFilter = (Array.isArray(opts.seniority) ? opts.seniority : [])
+    .map((s) => String(s).trim().toLowerCase())
+    .filter(Boolean);
+  const postedWithinHours = Number(opts.postedWithinHours) || 0;
   const maxAgeDays = Number.isFinite(opts.maxAgeDays) ? opts.maxAgeDays : 30;
   const maxResults = Math.max(1, Math.min(Number(opts.maxResults) || 100, 5000));
   const nowMs = opts.nowMs || Date.now();
-  const cutoffMs = maxAgeDays > 0 ? nowMs - maxAgeDays * 86400 * 1000 : 0;
+  const cutoffMs =
+    postedWithinHours > 0
+      ? nowMs - postedWithinHours * 3600 * 1000
+      : maxAgeDays > 0
+        ? nowMs - maxAgeDays * 86400 * 1000
+        : 0;
 
   const filtered = jobs.filter((job) => {
     if (remoteOnly && !job.isRemote) return false;
     if (locationFilter && !(job.location || "").toLowerCase().includes(locationFilter)) {
+      return false;
+    }
+    if (seniorityFilter.length > 0 && !seniorityFilter.includes((job.seniority || "mid").toLowerCase())) {
       return false;
     }
     if (cutoffMs > 0 && job.postedAt) {

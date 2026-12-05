@@ -68,6 +68,20 @@
       "minimum": 0,
       "default": 30
     },
+    "postedWithinHours": {
+      "title": "Posted Within Hours",
+      "type": "integer",
+      "description": "Optional fresher cutoff in hours (e.g. 24 for last day). Overrides Max Job Age when > 0.",
+      "minimum": 0,
+      "default": 0
+    },
+    "seniority": {
+      "title": "Seniority Filter",
+      "type": "array",
+      "description": "Optional seniority levels to include: intern, junior, mid, senior, staff, lead, manager, director, executive.",
+      "editor": "stringList",
+      "default": []
+    },
     "maxResults": {
       "title": "Max Results",
       "type": "integer",

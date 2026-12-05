@@ -41,6 +41,19 @@ async function fetchJsonSafe(url, timeoutMs = 12000) {
   }
 }
 
+export function inferSeniority(title = "") {
+  const t = String(title || "").toLowerCase();
+  if (/\b(intern|internship|co-op)\b/.test(t)) return "intern";
+  if (/\b(vp|vice president|chief|cto|ceo|cfo|head of)\b/.test(t)) return "executive";
+  if (/\b(director)\b/.test(t)) return "director";
+  if (/\b(manager|engineering manager|em)\b/.test(t)) return "manager";
+  if (/\b(principal|distinguished|fellow|staff)\b/.test(t)) return "staff";
+  if (/\b(lead|tech lead|team lead)\b/.test(t)) return "lead";
+  if (/\b(senior|sr\.?|iii|iv)\b/.test(t)) return "senior";
+  if (/\b(junior|jr\.?|entry|associate|grad|new grad)\b/.test(t)) return "junior";
+  return "mid";
+}
+
 function makeJob({
   id,
   source,
@@ -63,6 +76,7 @@ function makeJob({
     source,
     company: (company || "").trim(),
     title: (title || "").trim(),
+    seniority: inferSeniority(title),
     location: (location || "").trim(),
     isRemote: Boolean(isRemote),
     department: (department || "").trim(),
